@@ -1,4 +1,4 @@
-const CACHE_NAME = 'schulte-focus-v2';
+const CACHE_NAME = 'schulte-focus-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -27,7 +27,6 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
-  // Always try the network first for page navigations so HTML fixes appear promptly.
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request)
